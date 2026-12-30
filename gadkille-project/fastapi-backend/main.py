@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import uvicorn
 
+import hmac
 from config import CORS_ORIGINS, PORT, HOST, ADMIN_USERNAME, ADMIN_PASSWORD
 from database import init_db, close_db, get_supabase, LOCAL_UPLOADS_DIR
 from models import (
@@ -67,7 +68,15 @@ async def health_check(supabase: Any = Depends(get_supabase)):
 
 @app.post("/api/admin/login", response_model=AdminLoginResponse, tags=["Admin"])
 async def admin_login(req: AdminLoginRequest):
-    if req.username == ADMIN_USERNAME and req.password == ADMIN_PASSWORD:
+    if not ADMIN_USERNAME or not ADMIN_PASSWORD:
+        raise HTTPException(
+            status_code=503,
+            detail="Admin credentials are not configured on the server."
+        )
+    if (
+        hmac.compare_digest(req.username, ADMIN_USERNAME)
+        and hmac.compare_digest(req.password, ADMIN_PASSWORD)
+    ):
         return AdminLoginResponse(
             token=f"gsp-admin-{uuid.uuid4()}",
             username=req.username,

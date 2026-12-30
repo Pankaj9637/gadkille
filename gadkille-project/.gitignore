@@ -1,4 +1,10 @@
 backend/target/
+__pycache__/
+*.py[cod]
+*.db
+tempCodeRunnerFile.*
+node_modules/
+dist/
 .env
 *.log
 .DS_Store

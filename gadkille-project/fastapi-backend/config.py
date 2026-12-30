@@ -17,7 +17,7 @@ def _extract_supabase_url() -> str:
     match = re.search(r"db\.([a-z0-9]+)\.supabase\.co", db_url)
     if match:
         return f"https://{match.group(1)}.supabase.co"
-    return "https://zsuwbwgtfjmgqgwlwnwd.supabase.co"
+    return ""
 
 SUPABASE_URL = _extract_supabase_url()
 SUPABASE_KEY = (
@@ -33,9 +33,9 @@ DATABASE_URL = os.getenv("DATABASE_URL", "")
 PORT = int(os.getenv("PORT", "8000"))
 HOST = os.getenv("HOST", "0.0.0.0")
 
-# Admin Credentials (configurable via .env)
-ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
+# Admin Credentials (must be configured via environment variables)
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 
 # CORS Configuration
 raw_origins = os.getenv("CORS_ALLOWED_ORIGIN", "*")
